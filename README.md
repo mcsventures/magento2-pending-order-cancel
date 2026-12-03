@@ -27,19 +27,25 @@ Magento has a setting for this: Stores > Configuration > Sales > Sales > Orders 
 The module is **off by default**. Nothing is canceled until you set Enabled to Yes.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Pending Order Cancel for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
-![Pending Order Cancel for Magento 2: Pending order cancel settings](docs/pending-order-cancel-settings.png)
-*Pending order cancel settings*
+![Pending Order Cancel for Magento 2: Settings](docs/pending-order-cancel-settings.png)
+*Settings* Choose how often to check, which order states count as unpaid, a default lifetime and a lifetime per payment method. Offline methods such as bank transfer and check are never canceled by default.
 
-![Pending Order Cancel for Magento 2: Pending order cancel log](docs/pending-order-cancel-log.png)
-*Pending order cancel log*
+![Pending Order Cancel for Magento 2: Every cancel and failure is logged](docs/pending-order-cancel-log.png)
+*Every cancel and failure is logged* Each row shows the order, payment method, its age and the lifetime it went over. An order Magento refused to cancel is marked Failed and left alone.
 
-![Pending Order Cancel for Magento 2: Pending order cancel order comment](docs/pending-order-cancel-order-comment.png)
-*Pending order cancel order comment*
+![Pending Order Cancel for Magento 2: The order after a cancel](docs/pending-order-cancel-order-comment.png)
+*The order after a cancel* The order is canceled the normal Magento way, so the stock goes back. A comment explains why, and the customer is not notified.
 
-![Pending Order Cancel for Magento 2: Pending order cancel orders grid](docs/pending-order-cancel-orders-grid.png)
-*Pending order cancel orders grid*
+![Pending Order Cancel for Magento 2: Unpaid orders in the orders grid](docs/pending-order-cancel-orders-grid.png)
+*Unpaid orders in the orders grid* Orders stuck in Pending Payment sit next to real ones and hold their stock until someone cancels them by hand.
 
 ![Pending Order Cancel for Magento 2, step by step](docs/flow.gif)
 
