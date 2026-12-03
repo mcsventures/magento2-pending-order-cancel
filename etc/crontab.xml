@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="mconnect_pending_order_cancel" instance="Mconnect\PendingOrderCancel\Cron\CancelPending" method="execute">
+            <config_path>mconnect_pending_order_cancel/general/cron_expr</config_path>
+        </job>
+        <job name="mconnect_pending_order_cancel_clean_log" instance="Mconnect\PendingOrderCancel\Cron\CleanLog" method="execute">
+            <schedule>40 3 * * *</schedule>
+        </job>
+    </group>
+</config>

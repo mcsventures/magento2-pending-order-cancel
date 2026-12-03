@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="mconnect_pending_order_cancel_log" resource="default" engine="innodb" comment="M-Connect Pending Order Cancel Log">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="Entity ID"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" identity="false" comment="Order Entity ID"/>
+        <column xsi:type="varchar" name="increment_id" nullable="false" length="50" default="" comment="Order Increment ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="true" identity="false" comment="Store ID"/>
+        <column xsi:type="varchar" name="payment_method" nullable="false" length="128" default="" comment="Payment Method Code"/>
+        <column xsi:type="varchar" name="order_state" nullable="false" length="32" default="" comment="Order State Before Cancel"/>
+        <column xsi:type="timestamp" name="order_created_at" on_update="false" nullable="true" comment="Order Created At UTC"/>
+        <column xsi:type="int" name="age_minutes" unsigned="true" nullable="false" identity="false" default="0" comment="Order Age In Minutes"/>
+        <column xsi:type="int" name="lifetime_minutes" unsigned="true" nullable="false" identity="false" default="0" comment="Lifetime Applied"/>
+        <column xsi:type="varchar" name="result" nullable="false" length="16" default="" comment="canceled or failed"/>
+        <column xsi:type="varchar" name="source" nullable="false" length="16" default="" comment="cron or cli"/>
+        <column xsi:type="varchar" name="message" nullable="false" length="255" default="" comment="Message"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At UTC"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <index referenceId="MCONNECT_PENDING_ORDER_CANCEL_LOG_ORDER_ID_RESULT" indexType="btree">
+            <column name="order_id"/>
+            <column name="result"/>
+        </index>
+        <index referenceId="MCONNECT_PENDING_ORDER_CANCEL_LOG_RESULT_CREATED_AT" indexType="btree">
+            <column name="result"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="MCONNECT_PENDING_ORDER_CANCEL_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+</schema>

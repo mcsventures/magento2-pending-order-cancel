@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Mconnect\PendingOrderCancel\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/pending_order_cancel.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Mconnect\PendingOrderCancel\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">pending_order_cancel</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="file" xsi:type="object">Mconnect\PendingOrderCancel\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Mconnect\PendingOrderCancel\Model\Canceller">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\PendingOrderCancel\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\PendingOrderCancel\Cron\CancelPending">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\PendingOrderCancel\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\PendingOrderCancel\Cron\CleanLog">
+        <arguments>
+            <argument name="logger" xsi:type="object">Mconnect\PendingOrderCancel\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Mconnect\PendingOrderCancel\Console\Command\CancelCommand">
+        <arguments>
+            <argument name="config" xsi:type="object">Mconnect\PendingOrderCancel\Model\Config\Proxy</argument>
+            <argument name="finder" xsi:type="object">Mconnect\PendingOrderCancel\Model\CandidateFinder\Proxy</argument>
+            <argument name="canceller" xsi:type="object">Mconnect\PendingOrderCancel\Model\Canceller\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="mconnectPendingOrderCancelCommand" xsi:type="object">Mconnect\PendingOrderCancel\Console\Command\CancelCommand</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

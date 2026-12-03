@@ -1,0 +1,27 @@
+{
+    "mconnect_pending_order_cancel_log": {
+        "column": {
+            "entity_id": true,
+            "order_id": true,
+            "increment_id": true,
+            "store_id": true,
+            "payment_method": true,
+            "order_state": true,
+            "order_created_at": true,
+            "age_minutes": true,
+            "lifetime_minutes": true,
+            "result": true,
+            "source": true,
+            "message": true,
+            "created_at": true
+        },
+        "index": {
+            "MCONNECT_PENDING_ORDER_CANCEL_LOG_ORDER_ID_RESULT": true,
+            "MCONNECT_PENDING_ORDER_CANCEL_LOG_RESULT_CREATED_AT": true,
+            "MCONNECT_PENDING_ORDER_CANCEL_LOG_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <mconnect_pending_order_cancel>
+            <general>
+                <enabled>0</enabled>
+                <cron_expr>*/5 * * * *</cron_expr>
+                <states>pending_payment</states>
+                <lifetime>60</lifetime>
+                <method_lifetimes/>
+                <excluded_methods>checkmo,banktransfer,cashondelivery,purchaseorder,free</excluded_methods>
+                <batch_size>50</batch_size>
+            </general>
+            <log>
+                <retention_days>90</retention_days>
+            </log>
+        </mconnect_pending_order_cancel>
+    </default>
+</config>
