@@ -20,7 +20,7 @@ Magento has a setting for this: Stores > Configuration > Sales > Sales > Orders 
 - Each cancel goes through `Magento\Sales\Api\OrderManagementInterface::cancel()`, the same service the admin uses, so Magento releases the stock (CatalogInventory, or MSI reservations on stores that use Inventory Management). Magento's own `Order::canCancel()` check still applies.
 - After the cancel it adds an order comment such as "Canceled by Pending Order Cancel: no payment after 60 minutes (payment method: hosted_pro)." The comment is not shown on the storefront and no email goes to the customer.
 - At most 50 orders per run (configurable up to 500), and each run stops after 120 seconds. A lock keeps two runs (cron and CLI) from working at the same time.
-- Every result is stored in `mconnect_pending_order_cancel_log` and shown under **Sales > Operations > Pending Order Cancel Log**, with a link to each order. An order that fails once is logged as Failed and not tried again.
+- Every cancel and every failure is stored in `mconnect_pending_order_cancel_log` and shown under **Sales > Operations > Pending Order Cancel Log**, with a link to each order. An order that fails once is logged as Failed and not tried again while that row exists. The daily cleanup deletes it after 90 days.
 - `bin/magento mconnect:pending:cancel --dry-run` lists the orders the next run would cancel, without changing anything. It works while the module is still disabled.
 - A daily cron job deletes log rows older than 90 days.
 
