@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- A very long lifetime such as 9999999999 minutes no longer makes the search fail and stop all cancels.
+
 ## 1.0.0 - 2026-12-16
 - First release.
 - Cron job that cancels unpaid orders in state `pending_payment` (and optionally `new`) once they are older than a lifetime you set. Runs every 5 minutes by default; every 1, 10, 15 or 30 minutes can be chosen.

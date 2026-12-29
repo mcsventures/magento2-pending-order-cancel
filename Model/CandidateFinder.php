@@ -136,7 +136,7 @@ class CandidateFinder
 
     private function cutoff(int $now, int $minutes): string
     {
-        return gmdate('Y-m-d H:i:s', $now - $minutes * 60);
+        return gmdate('Y-m-d H:i:s', (int)max(1, $now - $minutes * 60));
     }
 
     /**
