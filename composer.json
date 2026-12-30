@@ -3,7 +3,7 @@
     "description": "Cancels unpaid Magento 2 pending payment orders after a lifetime you set per payment method, every few minutes, so held stock goes back on sale. Skips paid and invoiced orders and logs every cancel.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": ["magento", "magento2", "orders", "pending-payment", "cancel", "cron"],
     "homepage": "https://www.mconnectmedia.com",
     "require": {

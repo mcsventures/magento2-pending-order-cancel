@@ -1,7 +1,7 @@
 # Changelog
 
-## Unreleased
-- A very long lifetime such as 9999999999 minutes no longer makes the search fail and stop all cancels.
+## 1.0.1 - 2027-01-02
+- Fixed: a very long lifetime such as 9999999999 minutes made the search fail, so no order was canceled for any payment method.
 
 ## 1.0.0 - 2026-12-16
 - First release.
