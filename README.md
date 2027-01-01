@@ -93,8 +93,9 @@ Magento cron must run.
 
 ## Install with Composer
 
+The module is on [Packagist](https://packagist.org/packages/mconnect/module-pending-order-cancel), so Composer finds it without extra settings.
+
 ```bash
-composer config repositories.magento2-pending-order-cancel vcs https://github.com/mcsventures/magento2-pending-order-cancel
 composer require mconnect/module-pending-order-cancel:^1.0
 bin/magento module:enable Mconnect_PendingOrderCancel
 bin/magento setup:upgrade
